@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayZap - Free Online Games</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #121520; color: #fff; padding: 20px; }
+
+    /* Top Header & Search */
+    header {
+      max-width: 1200px; margin: 0 auto 25px auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px;
+      background: #1c2132; padding: 15px 25px; border-radius: 16px;
+    }
+    .logo { font-size: 1.8rem; font-weight: 800; color: #00e5ff; letter-spacing: 1px; }
+    .logo span { color: #ff4081; }
+    #searchBar {
+      padding: 10px 16px; border-radius: 25px; border: none; outline: none;
+      background: #282f47; color: #fff; width: 260px; font-size: 0.95rem;
+    }
+
+    /* Poki-Style Responsive Grid */
+    .grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 18px;
+    }
+    .game-card {
+      background: #1c2132; border-radius: 16px; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative; aspect-ratio: 1 / 1;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .game-card:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 10px 20px rgba(0,229,255,0.25); }
+    .game-card img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    }
+    .game-title {
+      position: relative; z-index: 2; padding: 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      font-weight: 700; font-size: 0.95rem; text-align: center;
+    }
+
+    /* Game Player Popup Modal */
+    #playerModal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 12, 18, 0.95); z-index: 100;
+      flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    .player-header {
+      width: 100%; max-width: 960px; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 10px;
+    }
+    .btn {
+      background: #ff4081; color: #fff; border: none; padding: 8px 18px;
+      border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn:hover { background: #f50057; }
+    iframe {
+      width: 100%; max-width: 960px; height: 75vh;
+      border: none; border-radius: 16px; background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">PLAY<span>ZAP</span></div>
+    <input type="text" id="searchBar" placeholder="Search games..." onkeyup="filterGames()" />
+  </header>
+
+  <main class="grid" id="gameGrid">
+    <!-- GAME 1: Hextris (Open Source) -->
+    <div class="game-card" onclick="openGame('Hextris', 'https://hextris.io')">
+      <img src="https://githubusercontent.com" alt="Hextris">
+      <div class="game-title">Hextris</div>
+    </div>
+
+    <!-- GAME 2: 2048 (Open Source) -->
+    <div class="game-card" onclick="openGame('2048', 'https://play2048.co')">
+      <img src="https://wikimedia.org" alt="2048">
+      <div class="game-title">2048</div>
+    </div>
+
+    <!-- GAME 3: Clumsy Bird (Open Source) -->
+    <div class="game-card" onclick="openGame('Clumsy Bird', 'https://github.io')">
+      <img src="https://githubusercontent.com" alt="Clumsy Bird">
+      <div class="game-title">Clumsy Bird</div>
+    </div>
+
+    <!-- COPY & PASTE THIS BLOCK TO ADD MORE GAMES -->
+    <!--
+    <div class="game-card" onclick="openGame('YOUR GAME NAME', 'YOUR_EMBED_URL_HERE')">
+      <img src="IMAGE_URL_HERE" alt="Game Name">
+      <div class="game-title">YOUR GAME NAME</div>
+    </div>
+    -->
+  </main>
+
+  <!-- Game Player Screen -->
+  <div id="playerModal">
+    <div class="player-header">
+      <h2 id="currentGameTitle">Game Title</h2>
+      <div>
+        <button class="btn" style="background:#00e5ff; color:#000; margin-right:8px;" onclick="goFullscreen()">Fullscreen</button>
+        <button class="btn" onclick="closeGame()">✕ Close</button>
+      </div>
+    </div>
+    <iframe id="gameFrame" src="" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    function openGame(title, url) {
+      document.getElementById('currentGameTitle').innerText = title;
+      document.getElementById('gameFrame').src = url;
+      document.getElementById('playerModal').style.display = 'flex';
+    }
+
+    function closeGame() {
+      document.getElementById('gameFrame').src = '';
+      document.getElementById('playerModal').style.display = 'none';
+    }
+
+    function goFullscreen() {
+      const iframe = document.getElementById('gameFrame');
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+    }
+
+    function filterGames() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      const cards = document.querySelectorAll('.game-card');
+      cards.forEach(card => {
+        const title = card.querySelector('.game-title').innerText.toLowerCase();
+        card.style.display = title.includes(query) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
